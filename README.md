@@ -18,6 +18,24 @@ Astfel, putem oferi studentului un context mai clar în ceea ce privește pregă
 * **[Use Cases](docs/use-cases.md)**
 * **[Wireframes](docs/wireframes/)**
 
+# Docker Start
+
+## Rulare Simpla
+```bash
+docker compose up -d --build
+```
+
+## Endpointuri
+- **Frontend**: [http://localhost:8080/](http://localhost:8080/)
+- **Swagger**: [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
+
+## Reboot & Rebuild
+```bash
+docker compose down -v
+docker compose build --no-cache
+docker compose up -d
+```
+
 # Tehnologii
 * Frontend:  Angular
 * Backend: Spring Boot

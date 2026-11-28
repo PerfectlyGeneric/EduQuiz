@@ -1,0 +1,37 @@
+services:
+  eduquizz-db:
+    image: postgres:16-alpine
+    container_name: eduquizz-db
+    environment:
+      POSTGRES_DB: "eduquizz"
+      POSTGRES_USER: "123"
+      POSTGRES_PASSWORD: "abc"
+    ports:
+      - "5432:5432"
+    volumes:
+      - eduquizz_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U 123 -d eduquizz"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  eduquizz-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eduquizz-app
+    depends_on:
+      eduquizz-db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://eduquizz-db:5432/eduquizz"
+      SPRING_DATASOURCE_USERNAME: "123"
+      SPRING_DATASOURCE_PASSWORD: "abc"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: "update"
+    ports:
+      - "8080:8080"
+
+volumes:
+  eduquizz_data:
+    name: eduquizz_data

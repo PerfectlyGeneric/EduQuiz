@@ -19,8 +19,8 @@ public class AttemptAnswer {
     @Column(name = "is_correct", nullable = true)
     private Boolean correct;
 
-    @Column(name = "points_awarded", nullable = true, precision = 7, scale = 2)
-    private BigDecimal pointsAwarded;
+    @Column(name = "points_awarded", nullable = true)
+    private Double pointsAwarded;
 
     @ManyToOne
     @JoinColumn(name = "attempt_id", nullable = false)
@@ -36,7 +36,7 @@ public class AttemptAnswer {
 
     public AttemptAnswer() {}
 
-    public AttemptAnswer(Long id, String textAnswer, Boolean correct, BigDecimal pointsAwarded, QuizAttempt attempt, Question question) {
+    public AttemptAnswer(Long id, String textAnswer, Boolean correct, Double pointsAwarded, QuizAttempt attempt, Question question) {
         this.id = id;
         this.textAnswer = textAnswer;
         this.correct = correct;
@@ -83,11 +83,11 @@ public class AttemptAnswer {
         this.correct = correct;
     }
 
-    public BigDecimal getPointsAwarded() {
+    public Double getPointsAwarded() {
         return pointsAwarded;
     }
 
-    public void setPointsAwarded(BigDecimal pointsAwarded) {
+    public void setPointsAwarded(Double pointsAwarded) {
         this.pointsAwarded = pointsAwarded;
     }
 

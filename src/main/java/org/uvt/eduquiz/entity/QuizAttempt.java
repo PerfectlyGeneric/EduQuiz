@@ -2,7 +2,6 @@ package org.uvt.eduquiz.entity;
 
 import jakarta.persistence.*;
 
-import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.*;
 import org.uvt.eduquiz.entity.enums.AttemptStatusEnum;
@@ -27,7 +26,7 @@ public class QuizAttempt {
     private AttemptStatusEnum status = AttemptStatusEnum.IN_PROGRESS;
 
     @Column(name = "total_score", nullable = true, precision = 7, scale = 2)
-    private BigDecimal totalScore;
+    private Double totalScore;
 
     @ManyToOne
     @JoinColumn(name = "quiz_id", nullable = false)
@@ -42,7 +41,7 @@ public class QuizAttempt {
 
     public QuizAttempt() {}
 
-    public QuizAttempt(Long id, Timestamp startedAt, Timestamp submittedAt, AttemptStatusEnum status, BigDecimal totalScore, Quiz quiz, User student) {
+    public QuizAttempt(Long id, Timestamp startedAt, Timestamp submittedAt, AttemptStatusEnum status, Double totalScore, Quiz quiz, User student) {
         this.id = id;
         this.startedAt = startedAt;
         this.submittedAt = submittedAt;
@@ -98,11 +97,11 @@ public class QuizAttempt {
         this.status = status;
     }
 
-    public BigDecimal getTotalScore() {
+    public Double getTotalScore() {
         return totalScore;
     }
 
-    public void setTotalScore(BigDecimal totalScore) {
+    public void setTotalScore(Double totalScore) {
         this.totalScore = totalScore;
     }
 

@@ -4,5 +4,5 @@ public record AnswerOptionDto(Long optionId,
                               String text,
                               Boolean correct,
                               Integer position,
-                              Integer questionId) {
+                              Long questionId) {
 }

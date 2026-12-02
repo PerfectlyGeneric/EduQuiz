@@ -9,7 +9,7 @@ public record AttemptAnswerDto(Long id,
                                String textAnswer,
                                Boolean correct,
                                Double pointsAwarded,
-                               Integer attemptId,
-                               Integer questionId,
+                               Long attemptId,
+                               Long questionId,
                                List<AnswerOptionDto> selectedOptions) {
 }

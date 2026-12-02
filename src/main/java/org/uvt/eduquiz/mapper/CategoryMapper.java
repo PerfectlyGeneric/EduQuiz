@@ -1,7 +1,7 @@
 package org.uvt.eduquiz.mapper;
 
 import org.springframework.stereotype.Component;
-import org.uvt.eduquiz.DTO.CategoryDto;
+import org.uvt.eduquiz.dto.CategoryDto;
 import org.uvt.eduquiz.entity.Category;
 import org.uvt.eduquiz.entity.Course;
 

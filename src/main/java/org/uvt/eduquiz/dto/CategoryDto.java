@@ -1,4 +1,4 @@
-package org.uvt.eduquiz.DTO;
+package org.uvt.eduquiz.dto;
 
 public record CategoryDto(
         Long id,

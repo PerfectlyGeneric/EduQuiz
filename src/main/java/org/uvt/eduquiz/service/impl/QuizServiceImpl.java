@@ -4,9 +4,10 @@ import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.uvt.eduquiz.dto.QuizDto;
-import org.uvt.eduquiz.dto.QuizQuestionDto;
+import org.uvt.eduquiz.config.exception.QuizUnavailableException;
 import org.uvt.eduquiz.config.exception.ResourceNotFoundException;
+import org.uvt.eduquiz.dto.QuizDto;
+import org.uvt.eduquiz.dto.QuizOverview;
 import org.uvt.eduquiz.entity.Course;
 import org.uvt.eduquiz.entity.Question;
 import org.uvt.eduquiz.entity.Quiz;
@@ -51,6 +52,9 @@ public class QuizServiceImpl implements QuizService {
 
     @Override
     public List<QuizDto> findByCourseId(Long courseId) {
+        if (!courseRepository.existsById(courseId)) {
+            throw new ResourceNotFoundException("Course " + courseId + " not found");
+        }
         return quizRepository.findByCourseId(courseId).stream().map(quizMapper::toDto).toList();
     }
 
@@ -60,20 +64,43 @@ public class QuizServiceImpl implements QuizService {
     }
 
     @Override
+    public QuizOverview getQuizOverview(Long courseId, Long quizId) {
+        Quiz quiz = loadAvailableQuiz(courseId, quizId);
+        List<Integer> questionPoints = quiz.getQuizQuestions().stream()
+                .map(qq -> qq.getQuestion().getPoints())
+                .toList();
+        int totalPoints = questionPoints.stream().mapToInt(Integer::intValue).sum();
+
+        return new QuizOverview(
+                quiz.getId(),
+                quiz.getCourse().getId(),
+                quiz.getTitle(),
+                quiz.getInstructions(),
+                quiz.getTimeLimitMin(),
+                questionPoints.size(),
+                totalPoints,
+                questionPoints
+        );
+    }
+
+    @Override
+    public Quiz loadAvailableQuiz(Long courseId, Long quizId) {
+        Quiz quiz = quizRepository.findQuizByIdAndCourseId(quizId, courseId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Quiz " + quizId + " not found in course " + courseId));
+        if (!Boolean.TRUE.equals(quiz.getAvailable())) {
+            throw new QuizUnavailableException("Quiz " + quizId + " is not available");
+        }
+        return quiz;
+    }
+
+    @Override
     public QuizDto create(QuizDto dto) {
         Course course = resolveCourse(dto.courseId());
         User createdBy = resolveUser(dto.createdById());
 
         Quiz quiz = quizMapper.toEntity(dto, course, createdBy);
         quiz.setId(null);
-
-        if (dto.questions() != null) {
-            for (QuizQuestionDto qqDto : dto.questions()) {
-                Question question = questionRepository.findById(qqDto.questionId()).orElseThrow(() -> new ResourceNotFoundException("Question not found with id: " + qqDto.questionId()));
-                int position = qqDto.position() != null ? qqDto.position() : quiz.getQuizQuestions().size() + 1;
-                quiz.addQuestion(question, position);
-            }
-        }
 
         return quizMapper.toDto(quizRepository.save(quiz));
     }

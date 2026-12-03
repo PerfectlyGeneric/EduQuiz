@@ -6,4 +6,6 @@ import org.uvt.eduquiz.entity.Course;
 
 @Repository
 public interface CourseRepository extends JpaRepository<Course, Long> {
+
+    boolean existsByTitle(String title);
 }

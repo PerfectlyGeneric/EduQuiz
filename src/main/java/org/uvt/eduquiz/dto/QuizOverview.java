@@ -6,7 +6,7 @@ public record QuizOverview(Long id,
                            Long courseId,
                            String title,
                            String instructions,
-                           Integer timeLimitMitn,
+                           Integer timeLimitMin,
                            Integer totalQuestions,
                            Integer totalPoints,
                            List<Integer> questionPoints) {

@@ -35,7 +35,7 @@ class CourseController {
         return ResponseEntity.ok(courseDtos);
     }
 
-    @GetMapping("/{courseId}")
+    @GetMapping({"/{courseId}", "/{courseId}/"})
     public ResponseEntity<List<QuizDto>> getQuizesForCourseId(@PathVariable @NotNull Long courseId){
         return ResponseEntity.ok(quizService.findByCourseId(courseId));
     }

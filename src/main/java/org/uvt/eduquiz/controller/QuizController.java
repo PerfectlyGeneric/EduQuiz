@@ -1,62 +1,41 @@
 package org.uvt.eduquiz.controller;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.uvt.eduquiz.config.exception.DuplicateResourcesException;
-import org.uvt.eduquiz.config.exception.ResourceNotFoundException;
-import org.uvt.eduquiz.dto.QuestionDto;
-import org.uvt.eduquiz.dto.QuizDto;
+import org.springframework.web.bind.annotation.RestController;
+import org.uvt.eduquiz.dto.QuizFinalizeResponse;
 import org.uvt.eduquiz.dto.QuizOverview;
-import org.uvt.eduquiz.entity.Question;
-import org.uvt.eduquiz.entity.Quiz;
-import org.uvt.eduquiz.mapper.QuizMapper;
-import org.uvt.eduquiz.service.QuestionService;
+import org.uvt.eduquiz.service.QuizAttemptService;
 import org.uvt.eduquiz.service.QuizService;
-import org.uvt.eduquiz.repository.QuizRepository;
-import java.util.ArrayList;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/courses/{courseId}/quizes")
 public class QuizController {
+
     private final QuizService quizService;
-    private final QuestionService questionService;
-    private final QuizRepository quizRepository;
-    public QuizController(QuizService quizService, QuestionService questionService, QuizRepository quizRepository) {
+    private final QuizAttemptService quizAttemptService;
+
+    public QuizController(QuizService quizService, QuizAttemptService quizAttemptService) {
         this.quizService = quizService;
-        this.questionService = questionService;
-        this.quizRepository = quizRepository;
+        this.quizAttemptService = quizAttemptService;
     }
 
-    @GetMapping("/{quizId}")
-    public ResponseEntity<QuizOverview> getQuestionsForQuiz(@PathVariable Long courseId, @PathVariable Long quizId){
+    @GetMapping({"/{quizId}", "/{quizId}/"})
+    public ResponseEntity<QuizOverview> getQuizOverview(
+            @PathVariable Long courseId,
+            @PathVariable Long quizId
+    ) {
+        return ResponseEntity.ok(quizService.getQuizOverview(courseId, quizId));
+    }
 
-        var quiz = quizRepository.findQuizByIdAndCourseId(quizId,courseId);
-        if(quiz.isEmpty()) throw new ResourceNotFoundException("Quiz not found");
-        var actualQuiz = quiz.get();
-        int sum = 0;
-        for(var q: actualQuiz.getQuizQuestions()){
-            sum+=q.getQuestion().getPoints();
-        }
-        return ResponseEntity.ok(
-                new QuizOverview(
-                        actualQuiz.getId(),
-                        actualQuiz.getCourse().getId(),
-                        actualQuiz.getTitle(),
-                        actualQuiz.getInstructions(),
-                        actualQuiz.getTimeLimitMin(),
-                        actualQuiz.getQuizQuestions().size(),
-                        sum,
-                        actualQuiz.getQuizQuestions().stream().map(quizQuestion -> {
-                            return quizQuestion.getQuestion().getPoints();
-                        }).toList()
-                        )
-
-                );
-
+    @PostMapping({"/{quizId}/finalize", "/{quizId}/finalize/"})
+    public ResponseEntity<QuizFinalizeResponse> finalizeQuiz(
+            @PathVariable Long courseId,
+            @PathVariable Long quizId
+    ) {
+        return ResponseEntity.ok(quizAttemptService.finalizeQuiz(courseId, quizId));
     }
 }

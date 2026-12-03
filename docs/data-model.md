@@ -3,6 +3,11 @@
 ## Modelul de date
 ![model de date](diagrams/Diagramă%20Clase.png)
 
+# Mecanismul de persistență
+
+Din perspectiva persistențelor datelor ne folosim de JPA pentru a stoca toate entitățile de care avem nevoie în baza de date PostrgreSQL. Ace
+
+
 ## Interacțiuni importante
 Cea mai importantă interacțiune este rezolvarea unui quiz. Pentru acest exemplu vom presupune că în sistem este autentificat un student.
 ```http request

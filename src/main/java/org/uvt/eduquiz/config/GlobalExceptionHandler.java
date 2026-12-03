@@ -5,6 +5,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.uvt.eduquiz.config.exception.DuplicateResourcesException;
+import org.uvt.eduquiz.config.exception.QuizUnavailableException;
 import org.uvt.eduquiz.config.exception.ResourceNotFoundException;
 
 @RestControllerAdvice
@@ -12,15 +13,24 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleResourceNotFoundException(ResourceNotFoundException ex) {
-        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
-        problemDetail.setTitle("Resource Not Found");
-        return problemDetail;
+        return buildProblemDetail(HttpStatus.NOT_FOUND, "Resource Not Found", ex.getMessage());
     }
 
     @ExceptionHandler(DuplicateResourcesException.class)
-    public ProblemDetail handleDuplicateResourcesException(ResourceNotFoundException ex) {
-        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage());
-        problemDetail.setTitle("Duplicate resource found");
+    public ProblemDetail handleDuplicateResourcesException(DuplicateResourcesException ex) {
+        return buildProblemDetail(HttpStatus.CONFLICT, "Duplicate resource found", ex.getMessage());
+    }
+
+    @ExceptionHandler(QuizUnavailableException.class)
+    public ProblemDetail handleQuizUnavailableException(QuizUnavailableException ex) {
+        return buildProblemDetail(HttpStatus.FORBIDDEN, "Quiz Unavailable", ex.getMessage());
+    }
+
+    private ProblemDetail buildProblemDetail(HttpStatus status, String title, String message) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(status, message);
+        problemDetail.setTitle(title);
+        // Angular components read `err?.error?.message` in addition to RFC 7807 `detail`.
+        problemDetail.setProperty("message", message);
         return problemDetail;
     }
 }

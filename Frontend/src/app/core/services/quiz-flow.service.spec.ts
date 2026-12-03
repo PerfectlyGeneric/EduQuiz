@@ -8,13 +8,17 @@ import {
 } from '../mock/mock-api.interceptor';
 import { QuizFlowService } from './quiz-flow.service';
 
-describe('QuizFlowService with mockApiInterceptor', () => {
+describe('QuizFlowService', () => {
   let service: QuizFlowService;
   const originalToggle = API_CONFIG.useMockBackend;
+  const originalBaseUrl = API_CONFIG.baseUrl;
 
   beforeEach(() => {
-    API_CONFIG.useMockBackend = true;
-    resetMockAttemptStore();
+    if (API_CONFIG.useMockBackend) {
+      resetMockAttemptStore();
+    } else if (!API_CONFIG.baseUrl) {
+      API_CONFIG.baseUrl = 'http://localhost:8080';
+    }
 
     TestBed.configureTestingModule({
       providers: [provideHttpClient(withInterceptors([mockApiInterceptor]))],
@@ -24,7 +28,10 @@ describe('QuizFlowService with mockApiInterceptor', () => {
 
   afterEach(() => {
     API_CONFIG.useMockBackend = originalToggle;
-    resetMockAttemptStore();
+    API_CONFIG.baseUrl = originalBaseUrl;
+    if (API_CONFIG.useMockBackend) {
+      resetMockAttemptStore();
+    }
   });
 
   it('completes the full /docs/data-model.md quiz flow', async () => {

@@ -9,7 +9,6 @@ public record QuizDto(
         Integer timeLimitMin,
         Boolean available,
         Long courseId,
-        Long createdById,
-        List<QuizQuestionDto> questions
+        Long createdById
 ) {
 }

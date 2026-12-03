@@ -11,6 +11,7 @@ export interface QuizSummary {
   instructions?: string;
   timeLimitMin?: number | null;
   available: boolean;
+  createdById: string | null;
 }
 
 export interface QuizOverview {

@@ -14,8 +14,6 @@ import java.util.List;
 public class QuizMapper {
 
     public QuizDto toDto(Quiz quiz) {
-        List<QuizQuestionDto> questions = quiz.getQuizQuestions().stream().map(this::toQuizQuestionDto).toList();
-
         return new QuizDto(
                 quiz.getId(),
                 quiz.getTitle(),
@@ -23,8 +21,7 @@ public class QuizMapper {
                 quiz.getTimeLimitMin(),
                 quiz.getAvailable(),
                 quiz.getCourse() != null ? quiz.getCourse().getId() : null,
-                quiz.getCreatedBy() != null ? quiz.getCreatedBy().getId() : null,
-                questions
+                quiz.getCreatedBy() != null ? quiz.getCreatedBy().getId() : null
         );
     }
 
@@ -40,10 +37,4 @@ public class QuizMapper {
         return quiz;
     }
 
-    private QuizQuestionDto toQuizQuestionDto(QuizQuestion quizQuestion) {
-        return new QuizQuestionDto(
-                quizQuestion.getQuestion() != null ? quizQuestion.getQuestion().getId() : null,
-                quizQuestion.getPosition()
-        );
-    }
 }

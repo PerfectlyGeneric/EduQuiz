@@ -35,6 +35,7 @@ interface MockQuizRecord {
   instructions: string;
   timeLimitMin: number | null;
   available: boolean;
+  createdById?: string | null;
   questions: MockQuestionRecord[];
 }
 
@@ -108,6 +109,7 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
         instructions: q.instructions,
         timeLimitMin: q.timeLimitMin,
         available: q.available,
+        createdById: q.createdById ?? null,
       }),
     );
     return jsonOk(quizzes);

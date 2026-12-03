@@ -1,0 +1,129 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "title": "Programare Web",
+      "description": "HTTP, REST APIs, Angular, and Spring Boot fundamentals."
+    },
+    {
+      "id": 2,
+      "title": "Baze de Date",
+      "description": "Relational modeling, SQL queries, normalization, and transactions."
+    },
+    {
+      "id": 3,
+      "title": "Algoritmi și Structuri de Date",
+      "description": "Complexity analysis, trees, graphs, and dynamic programming."
+    }
+  ],
+  "quizzes": [
+    {
+      "id": 1,
+      "courseId": 1,
+      "title": "Quiz 1 — HTTP & REST Basics",
+      "instructions": "Answer each question below. Submitting an answer provides immediate verification or feedback.",
+      "timeLimitMin": 15,
+      "available": true,
+      "questions": [
+        {
+          "numQuestion": 1,
+          "type": "SINGLE_CHOICE",
+          "text": "Which HTTP method is used in the EduQuiz flow to submit an answer or finalize a quiz?",
+          "points": 5,
+          "options": ["GET", "POST", "DELETE", "HEAD"],
+          "rightAnswer": "POST",
+          "explanation": "Sending data or triggering an action such as submitting an answer or finalizing uses POST."
+        },
+        {
+          "numQuestion": 2,
+          "type": "TEXT",
+          "text": "What data format is exchanged between the Angular frontend and Spring Boot backend (4 letters)?",
+          "points": 5,
+          "rightAnswer": "JSON",
+          "explanation": "Check docs/architecture.md: the backend sends responses in JSON format."
+        },
+        {
+          "numQuestion": 3,
+          "type": "SINGLE_CHOICE",
+          "text": "Which status code means a resource was not found?",
+          "points": 10,
+          "options": ["200 OK", "201 Created", "404 Not Found", "500 Internal Server Error"],
+          "rightAnswer": "404 Not Found",
+          "explanation": "4xx codes indicate client errors; 404 specifically signals that the requested resource does not exist."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "courseId": 1,
+      "title": "Quiz 2 — Angular & TypeScript",
+      "instructions": "Short check on Angular components and routing.",
+      "timeLimitMin": 10,
+      "available": true,
+      "questions": [
+        {
+          "numQuestion": 1,
+          "type": "SINGLE_CHOICE",
+          "text": "Which directive renders the active route component in Angular?",
+          "points": 10,
+          "options": ["<router-outlet />", "<ng-content />", "<app-route />"],
+          "rightAnswer": "<router-outlet />",
+          "explanation": "Angular Router renders matched route components inside <router-outlet />."
+        },
+        {
+          "numQuestion": 2,
+          "type": "TEXT",
+          "text": "Which Angular service is used to perform REST requests to /api/courses?",
+          "points": 10,
+          "rightAnswer": "HttpClient",
+          "explanation": "HttpClient (provided via provideHttpClient()) performs HTTP calls in Angular."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "courseId": 2,
+      "title": "Quiz 1 — SQL & Normalization",
+      "instructions": "Test your relational database knowledge.",
+      "timeLimitMin": 20,
+      "available": true,
+      "questions": [
+        {
+          "numQuestion": 1,
+          "type": "SINGLE_CHOICE",
+          "text": "Which database engine is configured for persistence in EduQuiz?",
+          "points": 10,
+          "options": ["PostgreSQL", "MongoDB", "Redis"],
+          "rightAnswer": "PostgreSQL",
+          "explanation": "EduQuiz uses PostgreSQL for relational persistence."
+        },
+        {
+          "numQuestion": 2,
+          "type": "TEXT",
+          "text": "What SQL keyword filters grouped rows after a GROUP BY clause?",
+          "points": 10,
+          "rightAnswer": "HAVING",
+          "explanation": "WHERE filters rows before grouping; HAVING filters groups after GROUP BY."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "courseId": 3,
+      "title": "Quiz 1 — Graphs & Trees (Draft)",
+      "instructions": "Not yet published by the professor.",
+      "timeLimitMin": null,
+      "available": false,
+      "questions": [
+        {
+          "numQuestion": 1,
+          "type": "TEXT",
+          "text": "Which traversal uses a queue in a graph?",
+          "points": 10,
+          "rightAnswer": "BFS",
+          "explanation": "Breadth-First Search (BFS) explores neighbors level by level using a queue."
+        }
+      ]
+    }
+  ]
+}
